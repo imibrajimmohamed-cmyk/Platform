@@ -1,0 +1,12 @@
+{% extends 'learning/base.html' %}
+{% block title %}لوحة الطالب{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">STUDENT SPACE</span><h1>أهلاً، {{ user.first_name|default:user.username }} 👋</h1><p>تابع تعلّمك من مكان واحد.</p></div></div>
+<div class="stats"><div class="stat wallet"><span>رصيدك الحالي</span><strong>{{ profile.balance }} <small>ج.م</small></strong><small>متاح لشراء الكورسات</small></div><div class="stat"><span>كورساتي</span><strong>{{ enrollments|length }}</strong><small>الكورسات المشترك بها</small></div><div class="stat"><span>حسابك</span><strong>نشط</strong><small>{{ user.username }}</small></div></div>
+<div class="section-heading"><h2>كورساتي</h2></div><div class="course-grid">
+{% for item in enrollments %}<article class="course-card"><div class="course-icon">▣</div><h3>{{ item.course.title }}</h3><p>{{ item.course.description|truncatewords:18 }}</p><div class="course-bottom"><span>{{ item.course.lessons.count }} محاضرة</span><a href="{% url 'course_detail' item.course.id %}">افتح الكورس ←</a></div></article>
+{% empty %}<div class="empty">لسه مش مشترك في أي كورس. استكشف الكورسات المتاحة بالأسفل.</div>{% endfor %}</div>
+<div class="section-heading"><h2>اكتشف كورسات جديدة</h2></div><div class="course-grid">
+{% for course in available_courses %}<article class="course-card"><div class="course-icon">✦</div><h3>{{ course.title }}</h3><p>{{ course.description|truncatewords:18 }}</p><div class="course-bottom"><strong>{{ course.price }} ج.م</strong><a href="{% url 'course_detail' course.id %}">التفاصيل ←</a></div></article>{% empty %}<div class="empty">أنت مشترك في كل الكورسات المنشورة حالياً.</div>{% endfor %}</div>
+<div class="section-heading"><h2>آخر حركات المحفظة</h2></div><div class="panel">{% for tx in transactions %}<div class="transaction"><span>{{ tx.note|default:tx.get_transaction_type_display }}</span><strong class="{% if tx.amount < 0 %}negative{% else %}positive{% endif %}">{{ tx.amount }} ج.م</strong><small>{{ tx.created_at|date:"Y/m/d H:i" }}</small></div>{% empty %}<p class="muted">لا توجد معاملات حتى الآن.</p>{% endfor %}</div>
+{% endblock %}

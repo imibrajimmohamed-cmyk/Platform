@@ -1,0 +1,2 @@
+{% extends 'learning/base.html' %}
+{% block content %}<div class="form-shell"><span class="eyebrow">COURSE CONTENT</span><h1>إضافة محاضرة</h1><p class="muted">الكورس: {{ course.title }}</p><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn primary full">حفظ المحاضرة</button></form><a class="back-link" href="{% url 'course_detail' course.id %}">عرض الكورس</a></div>{% endblock %}

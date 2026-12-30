@@ -1,0 +1,8 @@
+{% extends 'learning/base.html' %}
+{% block title %}لوحة الأدمن{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">ADMIN CONTROL CENTER</span><h1>لوحة التحكم</h1><p>إدارة المحتوى والطلاب ومتابعة المنصة.</p></div><a class="btn primary" href="{% url 'create_course' %}">＋ إضافة كورس</a></div>
+<div class="stats"><div class="stat"><span>الطلاب</span><strong>{{ students_count }}</strong><small>حساب طالب</small></div><div class="stat"><span>الكورسات</span><strong>{{ courses_count }}</strong><small>إجمالي الكورسات</small></div><div class="stat"><span>الاشتراكات</span><strong>{{ enrollments_count }}</strong><small>اشتراك مسجل</small></div><div class="stat wallet"><span>إجمالي المبيعات المسجلة</span><strong>{{ revenue }} <small>ج.م</small></strong><small>من مشتريات الكورسات</small></div></div>
+<div class="section-heading"><h2>إدارة الكورسات</h2><a href="{% url 'students' %}">إدارة الطلاب والأرصدة ←</a></div><div class="panel">{% for course in courses %}<div class="lesson-row"><div class="course-icon mini">▣</div><div><strong>{{ course.title }}</strong><small>{{ course.lessons.count }} محاضرة · {{ course.price }} ج.م</small></div><a href="{% url 'create_lesson' course.id %}">إضافة محاضرة +</a><a href="{% url 'course_detail' course.id %}">عرض</a></div>{% empty %}<p class="muted">لا توجد كورسات. ابدأ بإضافة أول كورس.</p>{% endfor %}</div>
+<div class="admin-links"><a class="btn ghost" href="/django-admin/">إعدادات Django Admin</a><a class="btn ghost" href="{% url 'students' %}">الطلاب والمحفظة</a></div>
+{% endblock %}

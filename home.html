@@ -1,0 +1,15 @@
+{% extends 'learning/base.html' %}
+{% block title %}منصة تعلّم{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><span class="eyebrow">LEARN • GROW • ACHIEVE</span><h1>ابدأ رحلتك<br><em>في التعلّم.</em></h1>
+  <p>مكان واحد لكورساتك ومحاضراتك ورصيدك التعليمي.</p>
+  <div class="actions"><a class="btn primary" href="{% url 'register' %}">ابدأ الآن</a><a class="btn ghost" href="{% url 'login' %}">تسجيل الدخول</a></div></div>
+  <div class="hero-art"><div class="art-card"><div class="play">▶</div><strong>تعلم مهارة جديدة</strong><small>خطوة بخطوة، في وقتك</small><div class="art-line"></div><div class="art-line short"></div></div><div class="bubble">✦</div></div>
+</section>
+<div class="section-heading"><div><span class="eyebrow">EXPLORE</span><h2>الكورسات المتاحة</h2></div></div>
+<div class="course-grid">
+{% for course in courses %}<article class="course-card"><div class="course-icon">▣</div><h3>{{ course.title }}</h3><p>{{ course.description|truncatewords:20 }}</p><div class="course-bottom"><strong>{{ course.price }} ج.م</strong><a href="{% url 'course_detail' course.id %}">التفاصيل ←</a></div></article>
+{% empty %}<div class="empty">لم تتم إضافة كورسات بعد. سيظهر المحتوى هنا بمجرد إضافته من الإدارة.</div>{% endfor %}
+</div>
+{% endblock %}

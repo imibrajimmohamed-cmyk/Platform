@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}منصة تعلّم{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{% url 'home' %}"><span class="brand-mark">E</span> منصّة تعلّم</a>
+  <nav>
+    {% if user.is_authenticated %}
+      {% if user.is_staff %}<a href="{% url 'admin_dashboard' %}">لوحة الأدمن</a>{% else %}<a href="{% url 'dashboard' %}">حسابي</a>{% endif %}
+      <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="nav-button">تسجيل خروج</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">دخول</a><a class="nav-cta" href="{% url 'register' %}">حساب جديد</a>
+    {% endif %}
+  </nav>
+</header>
+<main class="container">
+  {% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>منصة تعلّم · نسخة أولية قابلة للتطوير</footer>
+</body></html>

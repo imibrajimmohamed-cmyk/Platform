@@ -1,0 +1,2 @@
+{% extends 'learning/base.html' %}
+{% block content %}<div class="form-shell"><span class="eyebrow">MANAGEMENT</span><h1>{{ page_title }}</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn primary full">حفظ</button></form></div>{% endblock %}
